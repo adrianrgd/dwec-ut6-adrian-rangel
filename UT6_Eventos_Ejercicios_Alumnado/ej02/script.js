@@ -1,7 +1,8 @@
 /**
  * Ejercicio 2 · Panel de eventos del lienzo
- * Autor/a:
- * Qué hace este fichero:
+ * Autor/a: Adrian Rangel
+ * Qué hace este fichero: Enseña en un panel qué eventos genera el usuario sobre un lienzo con
+ * el raton, qué teclas pulsa y gestiona un formulario de búsqueda sin recargar la página.
  */
 document.addEventListener("DOMContentLoaded", () => {
   const lienzo = document.getElementById("lienzo");

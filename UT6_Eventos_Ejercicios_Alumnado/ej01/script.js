@@ -4,7 +4,6 @@
  * Qué hace este fichero: Controla un marcador de un partido de baloncesto.
  */
 document.addEventListener("DOMContentLoaded", () => {
-  // Escribe aquí tu código. Comenta cada paso explicando POR QUÉ lo haces así.
   const puntos = { local: 0, visitante: 0 }; // Objeto para almacenar los puntos.
   let historial = []; // Array para almacenar el historial de puntos.
   const nombres = { local: "Local", visitante: "Visitante" }; // Nombres de los equipos.
