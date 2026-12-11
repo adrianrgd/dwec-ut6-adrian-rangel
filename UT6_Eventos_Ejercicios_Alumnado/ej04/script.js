@@ -15,13 +15,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // A partir de cuántas letras el contador se pone en rojo.
   const LIMITE_AVISO = 35;
 
-  // Las separamos de los manejadores porque las necesitamos en DOS sitios:
-  // al escribir/cambiar y después de form.reset() (que vacía los campos
-  // pero NO dispara los eventos input ni change).
-
   /**
-   * Actualiza el contador de letras del nombre y lo pone en rojo
-   * (clase «limite») si llega a 35 o más.
+   * Actualiza el contador de letras del nombre y lo pone en rojo cuando llega al limite.
    * @returns {void}
    */
   function actualizarContador() {
@@ -31,7 +26,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /**
-   * Actualiza el texto «Mesa para N» según el desplegable.
+   * Actualiza el texto según el desplegable.
    * @returns {void}
    */
   function actualizarMesa() {
@@ -39,18 +34,13 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   /**
-   * Resalta el grupo (div.grupo) del campo que recibe el foco.
+   * Resalta el grupo del campo que recibe el foco.
    * @param {FocusEvent} e Evento focusin.
    * @returns {void}
    */
   function alRecibirFoco(e) {
-    // focusin SÍ burbujea (focus no), por eso basta UN manejador en el
-    // formulario para todos los campos.
-    // closest sube desde el campo hasta encontrar su div.grupo.
     const grupo = e.target.closest(".grupo");
 
-    // El botón «Reservar» no está dentro de ningún grupo:
-    // closest devuelve null y hay que comprobarlo para no dar error.
     if (grupo) {
       grupo.classList.add("activo");
     }
@@ -98,15 +88,12 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // Montamos el texto «[N pers.] Nombre — comentario».
     // Si no hay comentario, no ponemos la raya.
     let texto = `[${selectPersonas.value} pers.] ${nombre}`;
     if (comentario !== "") {
       texto += ` — ${comentario}`;
     }
 
-    // textContent: si escriben <b> se verá literalmente «<b>»
-    // y no se pondrá en negrita (así evitamos inyectar HTML).
     const reserva = document.createElement("li");
     reserva.textContent = texto;
     listaReservas.append(reserva);
